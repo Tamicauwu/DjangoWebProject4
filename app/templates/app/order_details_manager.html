@@ -1,0 +1,34 @@
+﻿{% extends "app/layout.html" %}
+{% block content %}
+
+<h2>Состав заказа №{{ order.id }}</h2>
+<hr>
+
+<p><strong>Клиент:</strong> {{ order.client.username }}</p>
+<p><strong>Имя:</strong> {{ order.customer_name }}</p>
+<p><strong>Телефон:</strong> {{ order.phone }}</p>
+<p><strong>Адрес:</strong> {{ order.address }}</p>
+<p><strong>Способ доставки:</strong> {{ order.delivery_type }}</p>
+<p><strong>Дата:</strong> {{ order.created }}</p>
+<p><strong>Статус:</strong> {{ order.status }}</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Товар</th>
+        <th>Цена</th>
+        <th>Количество</th>
+    </tr>
+
+    {% for item in order.items.all %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.product.price }} ₽</td>
+        <td>{{ item.quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'manage_orders' %}" class="btn btn-secondary">Назад</a>
+
+
+{% endblock %}

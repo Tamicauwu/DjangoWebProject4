@@ -1,0 +1,19 @@
+﻿{% load static %}
+
+{% if user.is_authenticated %}
+<form id="logoutForm" action="{% url 'logout' %}" method="post" class="navbar-right">
+    {% csrf_token %}
+    <ul class="nav navbar-nav navbar-right">
+        <li><span class="navbar-brand">Привет, {{ user.username }}!</span></li>
+        <li><a href="javascript:document.getElementById('logoutForm').submit()">Выйти</a></li>
+    </ul>
+</form>
+
+{% else %}
+
+<ul class="nav navbar-nav navbar-right">
+    <li><a href="{% url 'login' %}">Авторизация</a></li>
+    <li><a href="{% url 'registration' %}">Регистрация</a></li>
+</ul>
+
+{% endif %}

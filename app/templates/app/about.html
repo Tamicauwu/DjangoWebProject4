@@ -1,0 +1,20 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h1>О магазине «Летний сад»</h1>
+
+<p class="lead">
+    Мы — команда флористов, которая любит своё дело и создаёт букеты с душой.
+</p>
+
+<p>
+    Наш магазин работает более 5 лет и предлагает свежие цветы, стильные букеты
+    и композиции для любого события.
+</p>
+
+<img src="{% static 'app/content/shop.jpg' %}"
+     class="img-responsive img-rounded"
+     alt="Магазин Летний сад">
+
+{% endblock %}

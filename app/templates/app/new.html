@@ -1,0 +1,22 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+
+<h2>Новости</h2>
+<hr>
+
+{% for item in news %}
+<div class="news-item" style="margin-bottom: 20px;">
+    <h4>{{ item.title }}</h4>
+    <p>{{ item.date }}</p>
+    {% if item.image %}
+    <img src="{{ item.image.url }}" width="300">
+    {% endif %}
+    <p>{{ item.text }}</p>
+</div>
+<hr>
+{% empty %}
+<p>Новостей пока нет.</p>
+{% endfor %}
+
+{% endblock %}

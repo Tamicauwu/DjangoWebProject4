@@ -1,0 +1,101 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h1 class="logo-title">Добро пожаловать в магазин цветов «Летний сад»</h1>
+<p class="lead text-center">Мы создаём букеты, которые дарят красоту, атмосферу и настроение.</p>
+
+<!-- Ряд с картинкой и каруселью -->
+<div class="row" style="margin-bottom: 30px;">
+    <div class="col-md-6">
+        <img src="{% static 'app/content/main_flowers.jpg' %}" alt="Цветы"
+             class="img-responsive img-rounded" style="width:100%;">
+    </div>
+    <div class="col-md-6">
+        <div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="2000">
+            <!-- Индикаторы -->
+            <ol class="carousel-indicators">
+                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                <li data-target="#myCarousel" data-slide-to="1"></li>
+                <li data-target="#myCarousel" data-slide-to="2"></li>
+            </ol>
+
+            <!-- Слайды -->
+            <div class="carousel-inner" role="listbox">
+                <div class="item active">
+                    <img src="{% static 'app/content/banner1.jpg' %}" alt="Первый слайд" class="img-responsive" />
+                    <div class="carousel-caption">
+                        <p>
+                            О комнатных
+                            <a class="btn btn-default" href="https://flo4.ru/">Читать далее</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <img src="{% static 'app/content/banner2.jpg' %}" alt="Второй слайд" class="img-responsive" />
+                    <div class="carousel-caption">
+                        <p>
+                            Энциклопедия
+                            <a class="btn btn-default" href="https://tsvetomania.ru/encyclopedia/">Читать далее</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <img src="{% static 'app/content/banner3.jpg' %}" alt="Третий слайд" class="img-responsive" />
+                    <div class="carousel-caption">
+                        <p>
+                            Подобрать палитру
+                            <a class="btn btn-default" href="https://colorscheme.ru/">Читать далее</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Управление -->
+            <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+                <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+                <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<h3>Последние новости</h3>
+<div class="latest-news">
+    {% for news_item in latest_news %}
+    <div class="news-item" style="margin-bottom: 15px;">
+        <h4>{{ news_item.title }}</h4>
+        <p>{{ news_item.date }}</p>
+        {% if news_item.image %}
+        <img src="{{ news_item.image.url }}" width="200">
+        {% endif %}
+        <p>{{ news_item.text|truncatewords:20 }}</p>
+        <a href="{% url 'news_list' %}">Читать все новости...</a>
+    </div>
+    {% empty %}
+    <p>Новостей пока нет.</p>
+    {% endfor %}
+</div>
+
+<p>
+    <a href="/catalog/" class="btn btn-success btn-lg">Перейти в каталог</a>
+</p>
+
+<style>
+    .logo-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 40px;
+        font-weight: 700;
+        text-align: center;
+        color: #DC143C;
+        margin-top: 20px;
+    }
+</style>
+
+{% endblock %}

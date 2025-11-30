@@ -1,0 +1,42 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+
+<h2>Корзина</h2>
+<hr>
+
+{% if items %}
+    {% for item in items %}
+<div class="row mb-3">
+    <div class="col-md-2">
+        <img src="{{ item.product.image.url }}" class="img-thumbnail" width="120">
+    </div>
+
+    <div class="col-md-6">
+        <h4>{{ item.product.name }}</h4>
+        <p>Цена: <b>{{ item.product.price }}</b> руб.</p>
+
+        <div class="quantity-controls">
+            <a href="{% url 'decrease_quantity' item.product.id %}" class="btn btn-default btn-sm">−</a>
+            <span style="margin: 0 10px;">{{ item.quantity }}</span>
+            <a href="{% url 'add_to_cart' item.product.id %}" class="btn btn-default btn-sm">+</a>
+        </div>
+    </div>
+
+    <div class="col-md-4 text-right">
+        <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-danger btn-sm">Удалить</a>
+    </div>
+</div>
+<hr>
+    {% endfor %}
+
+<div class="text-right">
+    <h3>Итого: {{ total }} руб.</h3>
+    <a href="{% url 'checkout' %}" class="btn btn-success btn-lg">Оформить заказ</a>
+</div>
+
+{% else %}
+<p>Корзина пуста</p>
+{% endif %}
+
+{% endblock %}

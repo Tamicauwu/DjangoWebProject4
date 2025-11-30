@@ -1,0 +1,52 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Обратная связь</h2>
+
+{% if form != None %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Отправить" id="submit_button">
+</form>
+{% else %}
+<h3>Спасибо за отзыв!</h3>
+<p><strong>Ваши ответы:</strong></p>
+
+<ul>
+    <li>Имя: {{ data.name }}</li>
+    <li>Оценка дизайна сайта: {{ data.design }}</li>
+    <li>Удобство навигации: {{ data.navigation }}</li>
+    <li>Понравилось ли содержание: {{ data.content }}</li>
+    <li>Желания по сайту: {{ data.wishes }}</li>
+    <li>Получать рассылку: {{ data.subscribe }}</li>
+</ul>
+{% endif %}
+<script>
+// Ждём загрузки документа
+$(document).ready(function () {
+
+    // --- 1. Кнопка отправки ---
+    $("#submit_button").mouseover(function () {
+        $(this).css("color", "red");     // цвет текста при наведении
+    });
+
+    $("#submit_button").mouseout(function () {
+        $(this).css("color", "black");   // возвращаем цвет
+    });
+
+
+    // --- 2. Поля ввода формы ---
+    $("input, textarea").focus(function () {
+        $(this).css("background-color", "#ffffcc");  // светло-жёлтый
+    });
+
+    $("input, textarea").blur(function () {
+        $(this).css("background-color", "white");    // возвращаем
+    });
+
+});
+</script>
+
+{% endblock %}

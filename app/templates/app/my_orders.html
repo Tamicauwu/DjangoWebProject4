@@ -1,0 +1,27 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+
+<h2>Мои заказы</h2>
+<hr>
+
+{% if orders %}
+    {% for order in orders %}
+<div class="order-card" style="margin-bottom: 20px;">
+    <h4>Заказ №{{ order.id }}</h4>
+    <p>Статус: <b>{{ order.status }}</b></p>
+    <p>Дата: {{ order.created }}</p>
+
+    <ul>
+        {% for item in order.items.all %}
+        <li>{{ item.product.name }} — {{ item.quantity }} шт.</li>
+        {% endfor %}
+    </ul>
+</div>
+<hr>
+    {% endfor %}
+{% else %}
+<p>Заказов пока нет.</p>
+{% endif %}
+
+{% endblock %}

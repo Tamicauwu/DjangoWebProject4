@@ -1,0 +1,21 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Видео</h2>
+
+<div style="margin-bottom: 20px;">
+    <video width="640" height="360" controls poster="{% static 'app/content/poster1.jpg' %}">
+        <source src="/media/video1.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <video width="640" height="360" controls poster="{% static 'app/content/poster2.jpg' %}">
+        <source src="/media/video2.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+</div>
+
+{% endblock %}

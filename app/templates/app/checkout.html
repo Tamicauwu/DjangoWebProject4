@@ -1,0 +1,100 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Оформление заказа</h2>
+<hr>
+
+{% if cart_items %}
+<h4>Ваша корзина:</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Количество</th>
+            <th>Цена за шт.</th>
+            <th>Сумма</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.product.price }} руб.</td>
+            <td>{{ item.subtotal }} руб.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h4>Итого: {{ total }} руб.</h4>
+{% else %}
+<p>Корзина пуста.</p>
+{% endif %}
+
+<hr>
+<h4>Данные для заказа:</h4>
+<form method="post" class="form">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="id_customer_name">Имя:</label>
+        {{ form.customer_name }}
+        {% if form.customer_name.errors %}
+        <div class="text-danger">{{ form.customer_name.errors.as_text }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="id_phone">Телефон:</label>
+        {{ form.phone }}
+        {% if form.phone.errors %}
+        <div class="text-danger">{{ form.phone.errors.as_text }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="id_delivery_type">Тип доставки:</label>
+        {{ form.delivery_type }}
+        {% if form.delivery_type.errors %}
+        <div class="text-danger">{{ form.delivery_type.errors.as_text }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group" id="address_field" style="display: none;">
+        <label for="id_address">Адрес доставки:</label>
+        {{ form.address }}
+        {% if form.address.errors %}
+        <div class="text-danger">{{ form.address.errors.as_text }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="id_delivery_date">Дата:</label>
+        {{ form.delivery_date }}
+    </div>
+
+    <div class="form-group">
+        <label for="id_delivery_time">Время:</label>
+        {{ form.delivery_time }}
+    </div>
+
+    <button type="submit" class="btn btn-success">Оформить заказ</button>
+</form>
+
+<script>
+    const deliverySelect = document.getElementById('id_delivery_type');
+    const addressField = document.getElementById('address_field');
+
+    function toggleAddress() {
+        if (deliverySelect.value === 'delivery') {
+            addressField.style.display = 'block';
+        } else {
+            addressField.style.display = 'none';
+        }
+    }
+
+    deliverySelect.addEventListener('change', toggleAddress);
+    toggleAddress();
+</script>
+{% endblock %}

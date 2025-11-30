@@ -1,0 +1,80 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+
+<h2 class="text-center">{{ title }}</h2>
+<br />
+
+<style>
+    .blog-card {
+        height: 430px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: 0.3s;
+        background: #fff;
+    }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+    .blog-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .blog-title {
+        font-size: 18px;
+        font-weight: 600;
+        height: 50px;
+        overflow: hidden;
+    }
+
+    .blog-text {
+        font-size: 14px;
+        height: 70px;
+        overflow: hidden;
+    }
+
+    .blog-date {
+        color: gray;
+        font-size: 13px;
+    }
+</style>
+
+<div class="row">
+    {% for post in posts %}
+    <div class="col-md-4">
+        <div class="card shadow-sm blog-card">
+
+            {% if post.image %}
+            <img src="{{ post.image.url }}" class="blog-img">
+            {% else %}
+            <img src="{% static 'app/content/default.jpg' %}" class="blog-img">
+            {% endif %}
+
+            <div class="card-body" style="padding: 15px;">
+                <h4 class="blog-title">{{ post.title }}</h4>
+                <p class="blog-date">📅 {{ post.posted|date:"d.m.Y H:i" }}</p>
+                <p class="blog-text">{{ post.short_content|truncatewords:20 }}</p>
+
+                <div class="text-center" style="margin-top: 10px;">
+                    <a href="{% url 'blogpost' parametr=post.id %}" class="btn btn-primary btn-sm">
+                        Читать далее →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Пока нет публикаций…</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
